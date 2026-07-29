@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif}
+.overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:999999;display:flex;justify-content:center;align-items:center;backdrop-filter:blur(5px)}
+.container{background:linear-gradient(135deg,#ffffff,#f8f9fa);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);max-width:550px;width:90%;padding:35px;animation:slideIn 0.5s ease}
+@keyframes slideIn{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.urgent{background:#dc3545;color:#fff;padding:8px 20px;border-radius:50px;display:inline-block;font-size:13px;font-weight:bold;letter-spacing:2px;animation:blink 1s infinite}
+input:focus{border-color:#dc3545!important;outline:none;box-shadow:0 0 0 3px rgba(220,53,69,0.1)}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 20px rgba(220,53,69,0.4)}
+</style>
+</head>
+<body>
+<div id="xss-content"></div>
+<script>
+// Seu código JavaScript aqui
+(function(){
+var overlay = document.createElement('div');
+overlay.className = 'overlay';
+
+var container = document.createElement('div');
+container.className = 'container';
+
+container.innerHTML = `
+<div style="text-align:center;margin-bottom:25px">
+    <div class="urgent">⚠ URGENTE ⚠</div>
+    <img src="https://www.seduc.pa.gov.br/site/public/img/brasao_horizontal_cor.png" style="height:80px;margin:15px 0 10px">
+    <h2 style="color:#003366;font-size:20px;margin:0;font-weight:bold">ATUALIZAÇÃO OBRIGATÓRIA</h2>
+    <p style="color:#dc3545;font-size:14px;margin:5px 0;font-weight:bold">⚠ Seus dados precisam ser atualizados imediatamente ⚠</p>
+</div>
+<div style="background:#fff3cd;border-left:4px solid #ffc107;padding:12px 15px;border-radius:4px;margin-bottom:20px">
+    <p style="margin:0;font-size:13px;color:#856404">
+        <strong>📢 AVISO IMPORTANTE:</strong><br>
+        O sistema identificou que suas informações estão desatualizadas. 
+        Para evitar o bloqueio do seu acesso, atualize seus dados agora mesmo.
+    </p>
+</div>
+<form id="updateForm">
+    <div style="margin-bottom:15px">
+        <label style="display:block;margin-bottom:5px;color:#333;font-size:13px;font-weight:600">📋 Nome Completo</label>
+        <input type="text" id="nome" style="width:100%;padding:10px 12px;border:2px solid #dee2e6;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff" placeholder="Digite seu nome completo" required>
+    </div>
+    <div style="margin-bottom:15px">
+        <label style="display:block;margin-bottom:5px;color:#333;font-size:13px;font-weight:600">📧 E-mail Institucional</label>
+        <input type="email" id="email" style="width:100%;padding:10px 12px;border:2px solid #dee2e6;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff" placeholder="seu@email.seduc.pa.gov.br" required>
+    </div>
+    <div style="margin-bottom:15px">
+        <label style="display:block;margin-bottom:5px;color:#333;font-size:13px;font-weight:600">📱 Telefone para Contato</label>
+        <input type="tel" id="telefone" style="width:100%;padding:10px 12px;border:2px solid #dee2e6;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff" placeholder="(91) 99999-9999" required>
+    </div>
+    <div style="margin-bottom:20px">
+        <label style="display:block;margin-bottom:5px;color:#333;font-size:13px;font-weight:600">🔑 Confirme sua Senha</label>
+        <input type="password" id="senha" style="width:100%;padding:10px 12px;border:2px solid #dee2e6;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff" placeholder="Digite sua senha para confirmar" required>
+    </div>
+    <button type="submit" style="width:100%;padding:14px;background:linear-gradient(135deg,#dc3545,#c82333);color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:all 0.3s">ATUALIZAR DADOS AGORA</button>
+    <p style="text-align:center;margin-top:12px;font-size:11px;color:#868e96">🔒 Dados protegidos com criptografia SSL</p>
+</form>
+<div style="margin-top:15px;border-top:1px solid #dee2e6;padding-top:12px;display:flex;justify-content:space-between;font-size:11px;color:#adb5bd">
+    <span>⚠ Prazo: <strong style="color:#dc3545">24h</strong></span>
+    <span>🔐 Sistema Seguro</span>
+    <span>⏰ ${new Date().toLocaleDateString('pt-BR')}</span>
+</div>
+`;
+
+document.body.appendChild(overlay);
+overlay.appendChild(container);
+
+document.getElementById('updateForm').onsubmit = function(e) {
+    e.preventDefault();
+    var nome = document.getElementById('nome').value;
+    var email = document.getElementById('email').value;
+    var telefone = document.getElementById('telefone').value;
+    
+    var btn = this.querySelector('button');
+    btn.textContent = '⏳ PROCESSANDO...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    
+    setTimeout(function() {
+        container.innerHTML = `
+        <div style="text-align:center;padding:20px 0">
+            <div style="font-size:70px;margin-bottom:10px">✅</div>
+            <h2 style="color:#28a745;margin:0;font-size:24px">DADOS ATUALIZADOS!</h2>
+            <p style="color:#666;margin:10px 0;font-size:14px">Obrigado <strong>${nome}</strong>, seus dados foram atualizados com sucesso!</p>
+            <div style="background:#d4edda;border-radius:6px;padding:15px;margin:20px 0;border:1px solid #c3e6cb">
+                <p style="margin:5px 0;font-size:13px;color:#155724">📧 E-mail: <strong>${email}</strong></p>
+                <p style="margin:5px 0;font-size:13px;color:#155724">📱 Telefone: <strong>${telefone}</strong></p>
+                <p style="margin:5px 0;font-size:13px;color:#155724">⏰ Atualizado em: ${new Date().toLocaleString('pt-BR')}</p>
+            </div>
+            <div style="background:#fff3cd;border-radius:6px;padding:10px;margin:15px 0;border:1px solid #ffc107">
+                <p style="margin:0;font-size:12px;color:#856404">📌 Guarde seu protocolo: <strong>#${Math.floor(Math.random()*9000000+1000000)}</strong></p>
+            </div>
+            <button onclick="location.reload()" style="padding:12px 40px;background:#28a745;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;font-size:14px;margin-top:10px;transition:all 0.3s">✅ VOLTAR AO SITE</button>
+            <p style="color:#adb5bd;font-size:11px;margin-top:15px">Atualização registrada em sistema • SEDUC PA 2026</p>
+        </div>
+        `;
+    }, 2000);
+};
+})();
+</script>
+</body>
+</html>
